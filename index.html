@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Ana</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url("fundo.jpg") center/cover no-repeat;
+font-family:Georgia;
+overflow:hidden;
+}
+
+/* estrelas */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+animation:piscar 2s infinite alternate;
+}
+
+@keyframes piscar{
+from{opacity:0.3}
+to{opacity:1}
+}
+
+/* envelope */
+
+.envelope{
+width:340px;
+height:220px;
+background:white;
+position:relative;
+border-radius:8px;
+box-shadow:0 20px 50px rgba(0,0,0,0.5);
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+font-weight:bold;
+text-align:center;
+z-index:10;
+}
+
+.envelope.open{
+display:none;
+}
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#f1f1f1;
+clip-path:polygon(0 0,100% 0,50% 60%);
+}
+
+/* carta */
+
+.carta{
+position:absolute;
+bottom:-300px;
+width:85%;
+max-width:520px;
+background:white;
+padding:30px;
+border-radius:10px;
+line-height:1.8;
+font-size:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+opacity:0;
+transition:all 2s;
+}
+
+.carta.show{
+bottom:60px;
+opacity:1;
+}
+
+/* letras */
+
+.letra{
+font-weight:bold;
+font-size:26px;
+color:#d81b60;
+}
+
+/* frase final */
+
+.final{
+text-align:center;
+font-size:30px;
+margin-top:30px;
+color:#e91e63;
+}
+
+/* mensagem final */
+
+.mensagemFinal{
+text-align:center;
+font-size:24px;
+margin-top:20px;
+color:#b71c1c;
+opacity:0;
+animation:aparecer 3s forwards;
+}
+
+@keyframes aparecer{
+from{opacity:0; transform:translateY(20px)}
+to{opacity:1; transform:translateY(0)}
+}
+
+/* pétalas */
+
+.petala{
+position:absolute;
+top:-40px;
+font-size:22px;
+animation:cair linear infinite;
+}
+
+@keyframes cair{
+0%{transform:translateY(-50px) rotate(0deg)}
+100%{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* corações */
+
+.coracao{
+position:absolute;
+bottom:-20px;
+font-size:18px;
+animation:subir linear infinite;
+}
+
+@keyframes subir{
+0%{transform:translateY(0)}
+100%{transform:translateY(-110vh)}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="envelope" id="envelope" onclick="abrirCarta()">
+
+<div class="flap"></div>
+
+Exclusivamente para Ana
+
+</div>
+
+<div class="carta" id="carta"></div>
+
+<audio id="musica">
+<source src="musica.m4a" type="audio/mp4">
+</audio>
+
+<script>
+
+/* estrelas */
+
+for(let i=0;i<80;i++){
+
+let s=document.createElement("div")
+
+s.className="star"
+
+s.style.left=Math.random()*100+"%"
+s.style.top=Math.random()*100+"%"
+
+document.body.appendChild(s)
+
+}
+
+/* texto da carta */
+
+const texto=[
+
+"<span class='letra'>A</span> noite chega e o mundo fica mais calmo.",
+"<span class='letra'>N</span> esse momento silencioso pensei em você.",
+"<span class='letra'>A</span> penas para desejar algo simples.",
+
+"<span class='letra'>P</span> az para o seu coração nesta noite.",
+"<span class='letra'>A</span> s estrelas iluminando seus sonhos.",
+"<span class='letra'>U</span> m descanso tranquilo depois do dia.",
+"<span class='letra'>L</span> eveza para sua mente descansar.",
+"<span class='letra'>A</span> manhã trazendo novas alegrias.",
+
+"<span class='letra'>C</span> om todo respeito deixo este pensamento.",
+"<span class='letra'>O</span> nde sua noite seja bonita e serena.",
+"<span class='letra'>S</span> eus sonhos suaves como a brisa da noite.",
+"<span class='letra'>T</span> oda tranquilidade do céu para você.",
+"<span class='letra'>A</span> ssim desejo uma boa noite.",
+
+"",
+"Com carinho, de alguém que admira muito você."
+
+]
+
+function abrirCarta(){
+
+let audio=document.getElementById("musica")
+
+audio.currentTime=0
+audio.play().catch(()=>{})
+
+document.getElementById("envelope").classList.add("open")
+
+setTimeout(()=>{
+
+document.getElementById("carta").classList.add("show")
+
+escrever()
+
+petalas()
+
+coracoes()
+
+},1000)
+
+}
+
+function escrever(){
+
+let carta=document.getElementById("carta")
+
+let i=0
+
+function linha(){
+
+if(i<texto.length){
+
+let p=document.createElement("p")
+
+p.innerHTML=texto[i]
+
+carta.appendChild(p)
+
+i++
+
+setTimeout(linha,3000)
+
+}else{
+
+let final=document.createElement("div")
+
+final.className="final"
+
+final.innerHTML="BONNE NUIT LA BELLE ANA"
+
+carta.appendChild(final)
+
+let msg=document.createElement("div")
+
+msg.className="mensagemFinal"
+
+msg.innerHTML="Boa noite linda Ana<br>um abraço demorado 🤍"
+
+setTimeout(()=>{
+carta.appendChild(msg)
+},2000)
+
+}
+
+}
+
+linha()
+
+}
+
+/* pétalas */
+
+function petalas(){
+
+setInterval(()=>{
+
+let p=document.createElement("div")
+
+p.className="petala"
+
+p.innerHTML="🌹"
+
+p.style.left=Math.random()*100+"%"
+
+p.style.animationDuration=(5+Math.random()*5)+"s"
+
+document.body.appendChild(p)
+
+setTimeout(()=>p.remove(),10000)
+
+},300)
+
+}
+
+/* corações */
+
+function coracoes(){
+
+setInterval(()=>{
+
+let c=document.createElement("div")
+
+c.className="coracao"
+
+c.innerHTML="💖"
+
+c.style.left=Math.random()*100+"%"
+
+c.style.animationDuration=(6+Math.random()*4)+"s"
+
+document.body.appendChild(c)
+
+setTimeout(()=>c.remove(),10000)
+
+},500)
+
+}
+
+</script>
+
+</body>
+</html>
